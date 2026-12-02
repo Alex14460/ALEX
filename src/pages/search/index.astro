@@ -29,7 +29,7 @@ const work = (await getCollection("work")).map((entry) => ({
 const data = [...posts, ...postsFr, ...projects, ...work] as CollectionEntry<"blog">[];
 ---
 
-<PageLayout title={SEARCH.TITLE} description={SEARCH.DESCRIPTION}>
+<PageLayout title={SEARCH.TITLE} description={SEARCH.DESCRIPTION} robots="noindex, follow">
   <TopLayout>
     <h1 class="animate page-heading">
       {SEARCH.TITLE}

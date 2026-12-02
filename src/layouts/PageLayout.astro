@@ -7,15 +7,18 @@ import Drawer from "@components/Drawer.astro"
 import { langFromPathname, alternatesFor } from "@lib/i18n"
 import { SITE } from "@consts"
 
-const { title, description, image, type, publishedTime, modifiedTime, author, tags, lang = langFromPathname(Astro.url.pathname) } = Astro.props
-const fullTitle = type === "profile" ? title : `${title} | ${SITE.TITLE}`
+const { title, description, image, type, publishedTime, modifiedTime, author, tags, robots, lang = langFromPathname(Astro.url.pathname) } = Astro.props
+// Keep the SERP title under ~60 chars: the " | Alexandre Roussel" suffix is only
+// appended when it still fits, otherwise Google truncates it mid-phrase.
+const withSuffix = `${title} | ${SITE.TITLE}`
+const fullTitle = type === "profile" ? title : withSuffix.length <= 60 ? withSuffix : title
 const alternates = Astro.site ? alternatesFor(Astro.url.pathname, Astro.site.toString()) : undefined
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
-    <BaseHead title={fullTitle} description={description} image={image} type={type} publishedTime={publishedTime} modifiedTime={modifiedTime} author={author} tags={tags} alternates={alternates} />
+    <BaseHead title={fullTitle} description={description} image={image} type={type} publishedTime={publishedTime} modifiedTime={modifiedTime} author={author} tags={tags} alternates={alternates} robots={robots} />
   </head>
   <body>
     <Header lang={lang} />

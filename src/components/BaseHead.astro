@@ -12,11 +12,12 @@ interface Props {
   author?: string
   tags?: string[]
   alternates?: { hreflang: string; href: string }[]
+  robots?: string
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 
-const { title, description, image = "/open-graph.jpg", type = "website", publishedTime, modifiedTime, author, tags, alternates } = Astro.props
+const { title, description, image = "/open-graph.jpg", type = "website", publishedTime, modifiedTime, author, tags, alternates, robots } = Astro.props
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://alexandreroussel.com"
 
@@ -25,7 +26,9 @@ const isPerson = type === "profile"
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": isPerson ? "Person" : type === "article" ? "BlogPosting" : "WebSite",
-  name: title,
+  // A Person node's `name` is the person's name, not a tagline: Google surfaces it
+  // verbatim in knowledge-panel style results.
+  name: isPerson ? "Alexandre Roussel" : title,
   description: description,
   url: canonicalURL.toString(),
   image: new URL(isPerson ? "/profile.jpg" : image, Astro.url).toString(),
@@ -111,6 +114,7 @@ const jsonLd = {
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
 
