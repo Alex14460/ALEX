@@ -5,3 +5,9 @@
   X-Robots-Tag: noindex, nofollow
 /Alexandre_Roussel_CV_FR.pdf
   X-Robots-Tag: noindex, nofollow
+# /genealogie/ is an unlisted folder: no menu link, no sitemap entry, no
+# robots.txt line (a Disallow would stop crawlers from ever reading the
+# noindex below, which is the opposite of what we want). Reachable only by URL.
+/genealogie/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
